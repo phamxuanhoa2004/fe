@@ -1,0 +1,886 @@
+
+      :root {
+        --primary: #d9383a;
+        --primary-dark: #a92325;
+        --primary-soft: #fdf2f2;
+        --accent-peach: #fbe5df;
+        --accent-cream: #fcf4ef;
+        --sidebar-bg: #f6f6f7;
+        --sidebar-border: #d8d9dd;
+        --text-main: #22252a;
+        --text-vi: #1e3a5f;
+        --text-muted: #5a6270;
+        --border: #e3e5ea;
+        --bg-page: #f2f4f8;
+        --bg-card: #ffffff;
+        --success: #1b8a5a;
+        --success-bg: #eaf8f1;
+        --danger: #c9302c;
+        --danger-bg: #fdecec;
+        --shadow: 0 6px 24px rgba(18, 24, 38, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-page);
+        color: var(--text-main);
+        font-family:
+          "Be Vietnam Pro",
+          "Noto Sans JP",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Typography & Furigana */
+      .jp {
+        font-family:
+          "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        line-height: 2.25;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+
+      .vi {
+        font-family:
+          "Be Vietnam Pro",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--text-vi);
+        font-size: 0.94rem;
+        line-height: 1.65;
+        margin-top: 4px;
+      }
+
+      ruby {
+        ruby-align: center;
+      }
+
+      rt {
+        font-size: 0.58em;
+        font-weight: 500;
+        color: #b8292b;
+        letter-spacing: 0.02em;
+        user-select: none;
+      }
+
+      body.hide-furigana rt {
+        visibility: hidden;
+      }
+
+      body.mode-jp-only .vi {
+        display: none !important;
+      }
+
+      body.mode-vi-only .jp {
+        display: none !important;
+      }
+
+      body.mode-vi-only .bilingual-inline .jp-inline {
+        display: none !important;
+      }
+
+      body.mode-jp-only .bilingual-inline .vi-inline {
+        display: none !important;
+      }
+
+      /* Top Navigation Bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .topbar-inner {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .brand-badge {
+        background: var(--primary);
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-ctrl {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text-main);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .btn-ctrl:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-ctrl.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      /* Layout Container */
+      .app-shell {
+        max-width: 1380px;
+        margin: 24px auto;
+        padding: 0 18px 60px;
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* Left Sticky TOC */
+      .toc-panel {
+        position: sticky;
+        top: 76px;
+        background: var(--bg-card);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+      }
+
+      .toc-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--primary);
+        margin: 0 0 10px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--accent-peach);
+      }
+
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.84rem;
+      }
+
+      .toc-list li {
+        margin-bottom: 4px;
+      }
+
+      .toc-list a {
+        display: block;
+        padding: 5px 8px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: var(--text-main);
+        transition: background 0.15s;
+      }
+
+      .toc-list a:hover {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+      }
+
+      .toc-list .toc-group {
+        font-weight: 700;
+        margin-top: 10px;
+        color: var(--primary-dark);
+        background: var(--accent-cream);
+      }
+
+      .toc-list .toc-quiz {
+        font-weight: 700;
+        color: #0e6b47;
+        background: var(--success-bg);
+        margin-top: 6px;
+      }
+
+      /* Main Textbook Area */
+      .content-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        min-width: 0;
+      }
+
+      /* Cover Card (Page 1) */
+      .cover-card {
+        background: linear-gradient(155deg, #fff6f4 0%, #fbdcd5 100%);
+        border: 1px solid #f0c2b8;
+        border-radius: 18px;
+        padding: 40px 32px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover-badge {
+        display: inline-block;
+        background: #fff;
+        border: 3px solid var(--primary);
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #333;
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+        margin-bottom: 24px;
+      }
+
+      .cover-badge .big-num {
+        color: var(--primary);
+        font-size: 2.3rem;
+        margin: 0 6px;
+      }
+
+      .cover-title-jp {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 8px 0 4px;
+        color: #1f1f1f;
+      }
+
+      .cover-title-vi {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 18px;
+      }
+
+      .cover-desc {
+        max-width: 720px;
+        margin: 0 auto 28px;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 16px 22px;
+        border-radius: 12px;
+        border: 1px solid rgba(217, 56, 58, 0.18);
+      }
+
+      .cover-toc-box {
+        max-width: 600px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 12px;
+        padding: 18px 24px;
+        text-align: left;
+        border: 1px solid #ecc6be;
+      }
+
+      .cover-toc-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 6px 0;
+        border-bottom: 1px dotted #ccc;
+        gap: 12px;
+      }
+
+      .cover-toc-row:last-child {
+        border-bottom: none;
+      }
+
+      /* Textbook Page Spread Section (Preserving Original Two-Column Layout: Main + Sidebar 参考) */
+      .book-spread {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: visible;
+      }
+
+      .page-header-bar {
+        background: linear-gradient(90deg, #fce8e3, #fff);
+        border-bottom: 2px solid var(--primary);
+        padding: 12px 24px;
+        border-radius: 16px 16px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .page-pill {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+      }
+
+      .spread-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2.15fr) minmax(270px, 1fr);
+        gap: 0;
+      }
+
+      .main-col {
+        padding: 26px 28px;
+        border-right: 1px solid var(--border);
+        min-width: 0;
+      }
+
+      .ref-col {
+        padding: 24px 20px;
+        background: #fafafa;
+        border-radius: 0 0 16px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      /* Textbook Headings & Blocks */
+      .sec-banner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 18px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid var(--primary);
+      }
+
+      .sec-num-box {
+        background: var(--primary);
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      .subsec-header {
+        background: linear-gradient(90deg, #f3f4f6, #ffffff);
+        border-left: 6px solid var(--primary);
+        padding: 10px 16px;
+        margin: 24px 0 14px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .subsec-header:first-child {
+        margin-top: 0;
+      }
+
+      .subsec-code {
+        color: var(--primary);
+        font-weight: 700;
+        margin-right: 8px;
+      }
+
+      .item-heading {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 22px 0 10px;
+        padding-bottom: 4px;
+        border-bottom: 1px dashed #e0d0cd;
+      }
+
+      .circle-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        border-radius: 50%;
+        background: #2f333a;
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      .sub-heading {
+        font-weight: 700;
+        margin: 16px 0 8px;
+        color: #2b2f36;
+        padding-left: 8px;
+        border-left: 3px solid #d97a6c;
+      }
+
+      .para-block {
+        margin-bottom: 14px;
+      }
+
+      .cream-box {
+        background: var(--accent-cream);
+        border: 1.5px solid #e7b5aa;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 14px 0;
+      }
+
+      .cream-box ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .cream-box li {
+        margin-bottom: 8px;
+      }
+
+      .cream-box li:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Reference Sidebar Cards (参考) */
+      .ref-card {
+        background: #fff;
+        border: 1px solid var(--sidebar-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+
+      .ref-badge {
+        display: inline-block;
+        background: #5c6370;
+        color: #fff;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+      }
+
+      .ref-title {
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 4px;
+        font-size: 0.95rem;
+      }
+
+      .ref-body {
+        font-size: 0.87rem;
+        color: #3a3f47;
+      }
+
+      /* Tables */
+      .tb-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 14px 0;
+        border-radius: 10px;
+        border: 1px solid #d9b8b0;
+      }
+
+      table.book-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      table.book-table th {
+        background: #f5cec4;
+        color: #2c1a17;
+        font-weight: 700;
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 2px solid #d9b8b0;
+        border-right: 1px solid #e3c8c1;
+      }
+
+      table.book-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #ecd9d4;
+        border-right: 1px solid #f0e2de;
+        vertical-align: top;
+        background: #fff;
+      }
+
+      table.book-table tr:nth-child(even) td {
+        background: #fdf9f8;
+      }
+
+      table.book-table td:first-child {
+        font-weight: 700;
+        width: 28%;
+        background: #fbf3f1;
+      }
+
+      /* Step Flows (Incident Management & System Audit) */
+      .flow-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 16px 0;
+      }
+
+      .flow-step {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 12px;
+        align-items: stretch;
+        background: #fdfbfa;
+        border: 1px solid #e7d4cf;
+        border-radius: 10px;
+        padding: 12px 14px;
+        position: relative;
+      }
+
+      .flow-step::after {
+        content: "▼";
+        position: absolute;
+        left: 16px;
+        bottom: -14px;
+        font-size: 0.75rem;
+        color: var(--primary);
+        z-index: 2;
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .step-badge {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .step-title-bar {
+        background: #e9ebef;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      /* Visual SVG Diagrams */
+      .diagram-box {
+        background: #fffdfb;
+        border: 1.5px solid #ebcfc8;
+        border-radius: 12px;
+        padding: 18px;
+        margin: 18px 0;
+        text-align: center;
+      }
+
+      .diagram-caption {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 10px;
+      }
+
+      /* Interactive Quiz & Activity Zone */
+      .quiz-section {
+        background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+        border: 2px solid #c3d7f4;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .quiz-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #d5e4fa;
+      }
+
+      .quiz-badge {
+        background: #1d5bbf;
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .score-pill {
+        background: #eaf3ff;
+        border: 1px solid #9ec2f7;
+        color: #164899;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .quiz-card {
+        background: #fff;
+        border: 1px solid #dce6f5;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+
+      .quiz-q-title {
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .quiz-options {
+        display: grid;
+        gap: 8px;
+      }
+
+      .quiz-opt {
+        text-align: left;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1.5px solid #d6dfec;
+        background: #fafcff;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        font-family: inherit;
+        font-size: 0.92rem;
+      }
+
+      .quiz-opt:hover:not(:disabled) {
+        border-color: #1d5bbf;
+        background: #eef5ff;
+      }
+
+      .quiz-opt.correct {
+        border-color: var(--success);
+        background: var(--success-bg);
+        color: #11593a;
+        font-weight: 600;
+      }
+
+      .quiz-opt.wrong {
+        border-color: var(--danger);
+        background: var(--danger-bg);
+        color: #8f1f1c;
+      }
+
+      .quiz-feedback {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        display: none;
+      }
+
+      .quiz-feedback.show {
+        display: block;
+      }
+
+      .quiz-feedback.ok {
+        background: var(--success-bg);
+        border-left: 4px solid var(--success);
+      }
+
+      .quiz-feedback.ng {
+        background: var(--danger-bg);
+        border-left: 4px solid var(--danger);
+      }
+
+      /* Ordering & Matching Interactive Widgets */
+      .interactive-box {
+        background: #fff;
+        border: 1.5px solid #cbe0da;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-top: 20px;
+      }
+
+      .order-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .order-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #f8fafc;
+        border: 1px solid #d5dee9;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+
+      .order-btns {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .mini-btn {
+        border: 1px solid #c5d1e0;
+        background: #fff;
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .mini-btn:hover {
+        background: #eef4ff;
+        border-color: #1d5bbf;
+      }
+
+      .action-btn {
+        background: #1d5bbf;
+        color: #fff;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        margin-right: 8px;
+      }
+
+      .action-btn.secondary {
+        background: #5b6575;
+      }
+
+      .match-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 14px 0;
+      }
+
+      .match-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .match-chip {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1.5px solid #d2dbe8;
+        background: #f9fbff;
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        font-size: 0.88rem;
+        transition: all 0.15s;
+      }
+
+      .match-chip.selected {
+        border-color: #1d5bbf;
+        background: #e2eeff;
+        font-weight: 700;
+      }
+
+      .match-chip.matched {
+        border-color: var(--success);
+        background: var(--success-bg);
+        color: #11593a;
+        cursor: default;
+      }
+
+      .match-chip.shake {
+        border-color: var(--danger);
+        background: var(--danger-bg);
+      }
+
+      /* Categorizer Buttons (COSO) */
+      .cat-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid #dde4ee;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: #fafcff;
+      }
+
+      .cat-select {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #b9c7da;
+        font-family: inherit;
+        font-size: 0.86rem;
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1100px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+        .toc-panel {
+          position: static;
+          max-height: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .spread-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-col {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          padding: 20px 16px;
+        }
+        .ref-col {
+          border-radius: 0 0 16px 16px;
+          padding: 18px 16px;
+        }
+        .match-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      第4章 開発技術 — Chương 4: Công nghệ phát triển (Song ngữ Nhật - Việt)
+    </title>
+    
+    
+    
+    <link rel="stylesheet" href="/assets/css/chapter-4.css" />
+    <link rel="stylesheet" href="/src/styles/chapter-navigation.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge">第4章</span>
+          <div class="brand-title" id="brandTitle"></div>
+        </div>
+        <div class="controls">
+          <button class="btn active" id="btnFuri" type="button">
+            ふりがな: ON
+          </button>
+          <button class="btn active" id="btnModeBoth" type="button">
+            日・越 Song ngữ
+          </button>
+          <button class="btn" id="btnModeJp" type="button">日本語</button>
+          <button class="btn" id="btnModeVi" type="button">Tiếng Việt</button>
+          <span class="progress-pill" id="globalProgress">Bài tập: 0 / 0</span>
+        </div>
+      </div>
+      <chapter-navigation current-chapter="4" path-prefix="../pages/"></chapter-navigation>
+    <chapter-site-controls></chapter-site-controls>
+    </header>
+
+    <div class="shell">
+      <aside class="toc" aria-label="Mục lục chương 4">
+        <h2 class="toc-title">目次 — Mục lục Chương 4</h2>
+        <ul class="toc-list" id="tocList"></ul>
+      </aside>
+
+      <main class="content-area" id="mainRoot"></main>
+    </div>
+
+    <script src="/assets/js/chapter-4.js"></script>
+  </body>
+</html>

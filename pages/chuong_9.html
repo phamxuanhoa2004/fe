@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      第9章 企業と法務 | Chương 9: Doanh nghiệp và Pháp lý (Song ngữ Nhật -
+      Việt)
+    </title>
+    
+    
+    
+    <link rel="stylesheet" href="/assets/css/chapter-9.css" />
+    <link rel="stylesheet" href="/src/styles/chapter-navigation.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">第9章</div>
+          <div class="brand-title">
+            <h1>
+              <ruby>企業<rt>きぎょう</rt></ruby
+              >と<ruby>法務<rt>ほうむ</rt></ruby>
+            </h1>
+            <p>
+              Chương 9: Doanh nghiệp và Pháp lý — Giáo trình tương tác Song ngữ
+              Nhật - Việt
+            </p>
+          </div>
+        </div>
+        <div class="controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Tìm kiếm (VD: BCP, ROE, NDA...)"
+          />
+          <button
+            class="btn-ctrl active"
+            id="btnFuri"
+            onclick="toggleFurigana()"
+          >
+            あ Furigana: BẬT
+          </button>
+          <button class="btn-ctrl active" id="modeBi" onclick="setMode('bi')">
+            Song ngữ
+          </button>
+          <button class="btn-ctrl" id="modeJp" onclick="setMode('jp')">
+            Chỉ 日本語
+          </button>
+          <button class="btn-ctrl" id="modeVi" onclick="setMode('vi')">
+            Chỉ Tiếng Việt
+          </button>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <a href="#cover" class="nav-tab active">Mở đầu</a>
+        <a href="#part-9-1" class="nav-tab">9-1 企業活動 (Hoạt động DN)</a>
+        <a href="#quiz-9-1" class="nav-tab">📝 Bài tập 9-1</a>
+        <a href="#part-9-2" class="nav-tab">9-2 法務 (Pháp lý)</a>
+        <a href="#quiz-9-2" class="nav-tab">📝 Bài tập 9-2</a>
+        <a href="#part-9-3" class="nav-tab">9-3 章末問題 (Đề cuối chương)</a>
+        <div class="progress-pill" id="quizProgress">
+          Điểm luyện tập: 0 / 19 câu
+        </div>
+      </nav>
+      <chapter-navigation current-chapter="9" path-prefix="../pages/"></chapter-navigation>
+    <chapter-site-controls></chapter-site-controls>
+    </header>
+
+    <div class="layout">
+      <aside class="toc-sidebar" id="tocSidebar">
+        <div class="toc-title">
+          📑 <ruby>目次<rt>もくじ</rt></ruby> / Mục lục Chương 9
+        </div>
+        <div id="tocContainer"></div>
+      </aside>
+
+      <main class="content-area" id="mainContent">
+        <!-- Cover -->
+        <section class="chapter-cover" id="cover">
+          <div class="cover-box">
+            <ruby>第<rt>だい</rt></ruby> <span>9</span>
+            <ruby>章<rt>しょう</rt></ruby>
+          </div>
+          <h2>
+            <ruby>企業<rt>きぎょう</rt></ruby
+            >と<ruby>法務<rt>ほうむ</rt></ruby>
+          </h2>
+          <div class="vi-sub" style="font-size: 1.15rem; margin-bottom: 12px">
+            Chương 9: Doanh nghiệp và Pháp lý
+          </div>
+          <div
+            class="bi-para"
+            style="max-width: 760px; margin: 0 auto; text-align: left"
+          >
+            <div class="jp-block">
+              <ruby>企業活動<rt>きぎょうかつどう</rt></ruby
+              >や<ruby>経営管理<rt>けいえいかんり</rt></ruby
+              >に<ruby>関<rt>かん</rt></ruby
+              >する<ruby>基礎的<rt>きそてき</rt></ruby
+              >な<ruby>知識<rt>ちしき</rt></ruby
+              >、<ruby>企業<rt>きぎょう</rt></ruby
+              >の<ruby>法遵守<rt>ほうじゅんしゅ</rt></ruby
+              >や<ruby>規範<rt>きはん</rt></ruby
+              >に<ruby>関<rt>かん</rt></ruby
+              >する<ruby>考<rt>かんが</rt></ruby
+              >え<ruby>方<rt>かた</rt></ruby
+              >などについて<ruby>解説<rt>かいせつ</rt></ruby
+              >します。
+            </div>
+            <div class="vi-block">
+              Giải thích các kiến thức cơ bản về hoạt động doanh nghiệp và quản
+              trị kinh doanh, cũng như tư duy về tuân thủ pháp luật và các chuẩn
+              mực của doanh nghiệp.
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 18px;
+              flex-wrap: wrap;
+              margin-top: 16px;
+              font-size: 0.9rem;
+              font-weight: 600;
+            "
+          >
+            <span
+              >9-1 <ruby>企業活動<rt>きぎょうかつどう</rt></ruby> (p.451)</span
+            >
+            <span
+              >9-2 <ruby>法務<rt>ほうむ</rt></ruby> (p.480)</span
+            >
+            <span
+              >9-3
+              <ruby>章末問題<rt>しょうまつもんだい</rt></ruby> (p.504)</span
+            >
+          </div>
+        </section>
+
+        <!-- Rendered Dynamic Content -->
+        <div id="dynamicRoot"></div>
+      </main>
+    </div>
+
+    <script src="/assets/js/chapter-9.js"></script>
+  </body>
+</html>

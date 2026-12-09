@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      第2章 コンピュータシステム | Chương 2: Hệ thống máy tính (Song ngữ Nhật -
+      Việt)
+    </title>
+    <link rel="stylesheet" href="/assets/css/chapter-2.css" />
+    <link rel="stylesheet" href="/src/styles/chapter-navigation.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="mode-both">
+    <header class="topbar">
+      <div class="brand">
+        <button
+          class="menu-btn"
+          onclick="document.getElementById('sidebar').classList.toggle('open')"
+        >
+          ☰ Mục lục
+        </button>
+        <span class="badge">第2章 | Chương 2</span>
+        <span>コンピュータシステム / Hệ thống máy tính</span>
+      </div>
+      <div class="controls">
+        <div class="lang-group">
+          <button class="lang-btn active" onclick="setLang('both', this)">
+            Song ngữ JP+VI
+          </button>
+          <button class="lang-btn" onclick="setLang('jp', this)">
+            日本語のみ
+          </button>
+          <button class="lang-btn" onclick="setLang('vi', this)">
+            Tiếng Việt
+          </button>
+        </div>
+        <input
+          type="search"
+          class="search-box"
+          id="searchInput"
+          placeholder="Tìm thuật ngữ / 検索..."
+          oninput="filterContent(this.value)"
+        />
+        <div class="score-pill" id="globalScore">Điểm bài tập: 0 / 0</div>
+      </div>
+      <chapter-navigation current-chapter="2" path-prefix="../pages/"></chapter-navigation>
+    <chapter-site-controls></chapter-site-controls>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h3>📚 Mục lục / 目次 (p.93–158)</h3>
+        <div id="toc"></div>
+      </aside>
+
+      <main id="app">
+        <div class="cover" id="cover">
+          <div class="cover-tag">第<span class="num">2</span>章</div>
+          <h1>
+            <span class="j">コンピュータシステム</span
+            ><span class="v">Hệ thống máy tính</span>
+          </h1>
+          <div class="b">
+            <p class="j">
+              コンピュータを構成するハードウェアやソフトウェア、複数のコンピュータで処理を行うシステム構成などについて解説します。
+            </p>
+            <p class="v">
+              Chương này giải thích về phần cứng và phần mềm cấu thành nên máy
+              tính, cũng như các cấu hình hệ thống thực hiện xử lý trên nhiều
+              máy tính.
+            </p>
+          </div>
+          <div class="cover-toc">
+            <div class="cover-toc-row">
+              <span
+                >2-1 <span class="j">コンピュータ構成要素</span
+                ><span class="v">Các thành phần cấu tạo máy tính</span></span
+              ><span>p.93</span>
+            </div>
+            <div class="cover-toc-row">
+              <span
+                >2-2 <span class="j">システム構成要素</span
+                ><span class="v">Các thành phần cấu tạo hệ thống</span></span
+              ><span>p.121</span>
+            </div>
+            <div class="cover-toc-row">
+              <span
+                >2-3 <span class="j">ソフトウェア</span
+                ><span class="v">Phần mềm</span></span
+              ><span>p.134</span>
+            </div>
+            <div class="cover-toc-row">
+              <span
+                >2-4 <span class="j">章末問題</span
+                ><span class="v"
+                  >Bài tập cuối chương (Tích hợp tương tác)</span
+                ></span
+              ><span>p.159</span>
+            </div>
+          </div>
+        </div>
+        <div id="contentRoot"></div>
+      </main>
+    </div>
+
+    <script src="/assets/js/chapter-2.js"></script>
+  </body>
+</html>

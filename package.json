@@ -1,0 +1,14 @@
+{
+  "name": "study-chapters",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "kuromoji": "0.1.2"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/dev-server.js --root dist"
+  }
+}

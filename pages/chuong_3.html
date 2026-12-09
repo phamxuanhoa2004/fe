@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      第3章 技術要素 | Chương 3: Yếu tố kỹ thuật (Song ngữ Nhật - Việt)
+    </title>
+    
+    
+    
+    <link rel="stylesheet" href="/assets/css/chapter-3.css" />
+    <link rel="stylesheet" href="/src/styles/chapter-navigation.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="chapter-3">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">第3章</span>
+        <span>技術要素 / Yếu tố kỹ thuật (Song ngữ + Furigana)</span>
+      </div>
+      <chapter-navigation current-chapter="3" path-prefix="../pages/"></chapter-navigation>
+      <div class="controls">
+        <button class="ctrl-btn active" id="btnFurigana">Furigana: BẬT</button>
+        <button class="ctrl-btn active" data-lang="both">Song ngữ</button>
+        <button class="ctrl-btn" data-lang="jp">日本語</button>
+        <button class="ctrl-btn" data-lang="vi">Tiếng Việt</button>
+      </div>
+    <chapter-site-controls></chapter-site-controls>
+    </header>
+
+    <div class="chapter-3-layout">
+      <aside class="sidebar chapter-3-sidebar" aria-label="Mục lục Chương 3">
+        <h3>📚 Mục lục Chương 3</h3>
+        <chapter-3-section-navigation></chapter-3-section-navigation>
+      </aside>
+    <main class="container">
+      <!-- ================= COVER ================= -->
+      <section class="module-panel" id="sec-cover">
+        <div class="cover-card">
+          <div
+            class="cover-badge"
+            data-ruby="{第|だい}<span>3</span>{章|しょう}"
+          ></div>
+          <h1 class="cover-title" data-ruby="{技術要素|ぎじゅつようそ}"></h1>
+          <div
+            class="vi-text"
+            style="
+              border: none;
+              padding: 0;
+              font-size: 1.15rem;
+              font-weight: 700;
+            "
+          >
+            Chương 3: Các yếu tố kỹ thuật
+          </div>
+          <div
+            style="max-width: 600px; margin: 14px auto 0"
+            class="bilingual"
+            data-jp="ユーザーインタフェースや{情報|じょうほう}メディア、データベース、ネットワーク、セキュリティなどコンピュータで{扱|あつか}う{技術|ぎじゅつ}について{解説|かいせつ}します。"
+            data-vi="Giải thích về các công nghệ được xử lý trên máy tính như giao diện người dùng (UI), phương tiện thông tin, cơ sở dữ liệu, mạng và bảo mật."
+          ></div>
+          <div class="cover-toc">
+            <div class="toc-row">
+              <span>3-1 ユーザーインタフェース (Giao diện người dùng)</span
+              ><span>163</span>
+            </div>
+            <div class="toc-row">
+              <span
+                >3-2 <span data-ruby="{情報|じょうほう}"></span>メディア (Phương
+                tiện thông tin)</span
+              ><span>171</span>
+            </div>
+            <div class="toc-row">
+              <span>3-3 データベース (Cơ sở dữ liệu)</span><span>176</span>
+            </div>
+            <div class="toc-row">
+              <span>3-4 ネットワーク (Mạng máy tính)</span><span>229</span>
+            </div>
+            <div class="toc-row">
+              <span>3-5 セキュリティ (Bảo mật)</span><span>253</span>
+            </div>
+            <div class="toc-row">
+              <span
+                >3-6
+                <span data-ruby="{章末問題|しょうまつもんだい}"></span> (Bài tập
+                cuối chương)</span
+              ><span>295</span>
+            </div>
+          </div>
+          <div style="margin-top: 20px">
+            <a class="btn-primary" href="#sec-3-1">
+              Bắt đầu học 3-1: ユーザーインタフェース →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3-1 USER INTERFACE ================= -->
+      <section class="module-panel" id="sec-3-1">
+        <div id="content-3-1"></div>
+
+        <!-- Interactive Lab for 3-1 -->
+        <div class="lab-box">
+          <div class="lab-header">
+            🛠️ Phòng thực hành trực quan 3-1: Trải nghiệm GUI, LATCH &amp; Kiểm
+            tra đầu vào
+          </div>
+          <div class="lab-grid">
+            <div class="lab-card">
+              <strong>1. Thử nghiệm thành phần GUI (p.164–165)</strong>
+              <div style="margin-top: 8px; font-size: 0.88rem">
+                <div>
+                  <label
+                    >テキストボックス (Text box):
+                    <input
+                      type="text"
+                      id="labText"
+                      placeholder="Nhập tên..."
+                      style="width: 100%; padding: 4px"
+                  /></label>
+                </div>
+                <div style="margin-top: 6px">
+                  ラジオボタン (Chọn 1):
+                  <label
+                    ><input type="radio" name="labRadio" value="Nam" checked />
+                    Nam</label
+                  >
+                  <label
+                    ><input type="radio" name="labRadio" value="Nữ" /> Nữ</label
+                  >
+                </div>
+                <div style="margin-top: 6px">
+                  プルダウン (Pull-down):
+                  <select id="labSelect">
+                    <option>Sinh viên</option>
+                    <option>Kỹ sư IT</option>
+                    <option>Khác</option>
+                  </select>
+                </div>
+                <div style="margin-top: 6px">
+                  チェックボックス (Chọn nhiều):
+                  <label
+                    ><input type="checkbox" value="Web" class="labChk" />
+                    Web</label
+                  >
+                  <label
+                    ><input type="checkbox" value="DB" class="labChk" />
+                    DB</label
+                  >
+                  <label
+                    ><input type="checkbox" value="Security" class="labChk" />
+                    Security</label
+                  >
+                </div>
+                <button
+                  class="btn-primary"
+                  style="margin-top: 8px; font-size: 0.8rem"
+                  onclick="testGuiLab()"
+                >
+                  コマンドボタン (Thực thi)
+                </button>
+                <div
+                  id="labGuiOut"
+                  style="margin-top: 6px; color: #1d4ed8; font-weight: 600"
+                ></div>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <strong>2. Kiểm tra đầu vào / 入力チェック (p.170)</strong>
+              <div style="margin-top: 8px; font-size: 0.86rem">
+                <label>Tháng (1~12 - リミット &amp; ニューメリック):</label>
+                <input
+                  type="text"
+                  id="chkMonth"
+                  placeholder="Ví dụ: 13 hoặc abc"
+                  style="width: 100%; padding: 4px; margin-bottom: 6px"
+                />
+                <label>Mã bưu điện (フォーマット: NNN-NNNN):</label>
+                <input
+                  type="text"
+                  id="chkZip"
+                  placeholder="Ví dụ: 100-0001"
+                  style="width: 100%; padding: 4px; margin-bottom: 6px"
+                />
+                <button
+                  class="btn-primary"
+                  style="font-size: 0.8rem"
+                  onclick="runInputCheck()"
+                >
+                  Kiểm tra (チェック)
+                </button>
+                <div
+                  id="labCheckOut"
+                  style="margin-top: 6px; font-weight: 600"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz 3-1 -->
+        <div class="quiz-section" id="quiz-3-1"></div>
+      </section>
+
+      <!-- ================= 3-2 INFORMATION MEDIA ================= -->
+      <section class="module-panel" id="sec-3-2">
+        <div id="content-3-2"></div>
+
+        <!-- Interactive Lab for 3-2 -->
+        <div class="lab-box">
+          <div class="lab-header">
+            🎨 Phòng thực hành trực quan 3-2: Hệ màu RGB (Cộng) &amp; 3 yếu tố
+            của màu
+          </div>
+          <div class="lab-grid">
+            <div class="lab-card">
+              <strong>1. Trộn ánh sáng RGB (光の3原色 - p.171)</strong>
+              <div style="font-size: 0.85rem; margin-top: 6px">
+                <label
+                  >Red (赤): <span id="rVal">255</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="255"
+                    value="255"
+                    id="rRange"
+                    oninput="updateRgb()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Green (緑): <span id="gVal">120</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="255"
+                    value="120"
+                    id="gRange"
+                    oninput="updateRgb()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Blue (青): <span id="bVal">60</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="255"
+                    value="60"
+                    id="bRange"
+                    oninput="updateRgb()"
+                    style="width: 100%"
+                /></label>
+                <div
+                  id="rgbPreview"
+                  style="
+                    height: 46px;
+                    border-radius: 8px;
+                    border: 1px solid #999;
+                    margin-top: 6px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    color: #fff;
+                    text-shadow: 0 1px 3px #000;
+                  "
+                >
+                  rgb(255,120,60)
+                </div>
+                <div
+                  style="font-size: 0.78rem; color: #475569; margin-top: 4px"
+                >
+                  Thử kéo cả 3 về 255 → Trắng (白) | Về 0 → Đen (黒).
+                </div>
+              </div>
+            </div>
+            <div class="lab-card">
+              <strong>2. 3 yếu tố màu: 色相・明度・彩度 (p.172)</strong>
+              <div style="font-size: 0.85rem; margin-top: 6px">
+                <label
+                  >色相 (Hue - Sắc độ): <span id="hVal">10</span>°
+                  <input
+                    type="range"
+                    min="0"
+                    max="360"
+                    value="10"
+                    id="hRange"
+                    oninput="updateHsl()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >彩度 (Saturation - Độ bão hòa): <span id="sVal">80</span>%
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="80"
+                    id="sRange"
+                    oninput="updateHsl()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >明度 (Lightness - Độ sáng): <span id="lVal">50</span>%
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    id="lRange"
+                    oninput="updateHsl()"
+                    style="width: 100%"
+                /></label>
+                <div
+                  id="hslPreview"
+                  style="
+                    height: 46px;
+                    border-radius: 8px;
+                    border: 1px solid #999;
+                    margin-top: 6px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz 3-2 -->
+        <div class="quiz-section" id="quiz-3-2"></div>
+      </section>
+
+      <!-- ================= 3-3, 3-4, 3-5 MODULE SLOTS ================= -->
+      <section class="module-panel" id="sec-3-3">
+        <div id="content-3-3">
+          <div class="notice-pending">
+            <h3>
+              📘 Mục 3-3: データベース (Cơ sở dữ liệu — trang sách 176–226)
+            </h3>
+            <p>
+              Để giữ
+              <strong
+                >100% nội dung nguyên văn, không cắt xén chữ, đầy đủ Furigana
+                &amp; dịch Việt</strong
+              >, mô-đun này được tách để nạp riêng vào
+              <code>#content-3-3</code>.
+            </p>
+            <p>
+              👉 Hãy nhắn: <strong>"Tiếp tục 3-3"</strong> để tôi xuất toàn bộ
+              nội dung 3-3 (từ 3-3-1 đến 3-3-7 + bài tập tương tác).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="module-panel" id="sec-3-4">
+        <div id="content-3-4">
+          <div class="notice-pending">
+            <h3>
+              🌐 Mục 3-4: ネットワーク (Mạng máy tính — trang sách 229–252)
+            </h3>
+            <p>
+              👉 Hãy nhắn: <strong>"Tiếp tục 3-4"</strong> để tôi xuất toàn bộ
+              nội dung 3-4 (từ 3-4-1 đến 3-4-7 + bài tập tương tác).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="module-panel" id="sec-3-5">
+        <div id="content-3-5">
+          <div class="notice-pending">
+            <h3>
+              🔒 Mục 3-5: セキュリティ (Bảo mật thông tin — trang sách 253–294)
+            </h3>
+            <p>
+              👉 Hãy nhắn: <strong>"Tiếp tục 3-5"</strong> để tôi xuất toàn bộ
+              nội dung 3-5 (từ 3-5-1 đến 3-5-6 + bài tập tương tác).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    
+    
+    <script src="/assets/js/chapter-3-core.js"></script>
+    <script src="/assets/js/chapter-3-database.js"></script>
+    <script src="/assets/js/chapter-3-network.js"></script>
+    <script src="/assets/js/chapter-3-security.js"></script>
+  </body>
+</html>
