@@ -39,6 +39,20 @@ npm.cmd run preview
 The production build is written to `dist/`. `npm run preview` serves that
 folder locally.
 
+## Deploy to Cloudflare Workers
+
+The existing `fe.*.workers.dev` address is a Cloudflare Worker. The
+`wrangler.jsonc` configuration serves static files from `dist/`; do not set the
+repository root or `public/` as the assets directory.
+
+For a Git-connected Worker, configure:
+
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Keep the Worker name as `fe` to retain the current `workers.dev` address. The
+build must run before deployment so `/assets/...` URLs resolve from `dist/`.
+
 ## Deploy to Cloudflare Pages
 
 Connect this GitHub repository using Cloudflare Pages Git integration. Configure
