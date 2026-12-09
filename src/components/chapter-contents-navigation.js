@@ -166,6 +166,64 @@ class ChapterContentsNavigation extends HTMLElement {
       markVisited(id);
     };
 
+    const refreshActiveFromViewport = () => {
+      const readingLine = window.innerHeight * 0.28;
+      let activeId = "";
+
+      for (const { id, target } of contents) {
+        const rect = target.getBoundingClientRect();
+        if (rect.top <= readingLine) {
+          activeId = id;
+        } else {
+          break;
+        }
+      }
+
+      if (!activeId && contents[0]) {
+        activeId = contents[0].id;
+      }
+
+      setCurrentSection(activeId);
+      markVisited(activeId);
+    };
+
+    let scrollUpdateScheduled = false;
+    const scheduleActiveUpdate = () => {
+      if (scrollUpdateScheduled) return;
+      scrollUpdateScheduled = true;
+      window.requestAnimationFrame(() => {
+        scrollUpdateScheduled = false;
+        refreshActiveFromViewport();
+      });
+    };
+
+    window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveUpdate, { passive: true });
+
+    const scrollActiveLinkIntoView = () => {
+      const activeLink = links.find(
+        (link) => link.dataset.sectionId === currentSectionId,
+      );
+      if (!activeLink) return;
+
+      window.requestAnimationFrame(() => {
+        const dialogRect = dialog.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        const targetTop =
+          dialog.scrollTop +
+          linkRect.top -
+          dialogRect.top -
+          (dialog.clientHeight - linkRect.height) / 2;
+        dialog.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
+      });
+    };
+
     const observer =
       "IntersectionObserver" in window
         ? new IntersectionObserver(
@@ -209,8 +267,10 @@ class ChapterContentsNavigation extends HTMLElement {
 
     trigger.addEventListener("click", () => {
       updateProgressLabel();
+      refreshActiveFromViewport();
       dialog.showModal();
       trigger.setAttribute("aria-expanded", "true");
+      scrollActiveLinkIntoView();
     });
     dialog.querySelector(".navigation-close").addEventListener("click", () => {
       dialog.close();
@@ -232,6 +292,7 @@ class ChapterContentsNavigation extends HTMLElement {
     this.append(trigger, dialog);
     updateProgressLabel();
     updateCurrent();
+    refreshActiveFromViewport();
   }
 
   readProgress(storageKey, sectionIds) {

@@ -65,7 +65,9 @@ class ChapterNavigation extends HTMLElement {
     button.setAttribute("aria-label", `Chọn chương ${chapter}`);
     button.title = "Chọn chương";
     button.innerHTML = `
-      <span class="chapter-selector-icon" aria-hidden="true">☰</span>
+      <svg class="navigation-icon" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
       <span class="chapter-selector-current">第${chapter}章</span>
     `;
 

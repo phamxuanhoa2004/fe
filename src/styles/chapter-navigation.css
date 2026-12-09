@@ -480,9 +480,7 @@ body.chapter-3 .chapter-3-layout > main.container {
 }
 
 .book-tbl {
-  display: block;
   max-width: 100%;
-  overflow-x: auto;
 }
 
 .topbar input[type="search"],
@@ -672,6 +670,7 @@ body.chapter-3 .chapter-3-layout > main.container {
 
 .bilingual-search-field svg,
 .chapter-contents-trigger svg {
+  display: block;
   width: 21px;
   height: 21px;
   flex: 0 0 auto;
@@ -1067,6 +1066,18 @@ tspan.chapter-search-highlight.chapter-search-current {
   cursor: pointer;
 }
 
+.navigation-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
 .chapter-contents-sheet {
   position: fixed;
   inset: 50% auto auto 50%;
@@ -1112,6 +1123,61 @@ tspan.chapter-search-highlight.chapter-search-current {
   display: none;
 }
 
+.diagram-box,
+.diag-box,
+.diagram-card,
+.svg-diagram-box,
+.ea-diagram,
+.matrix-box,
+.step-flow {
+  margin: 12px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.diagram-box svg,
+.diag-box svg,
+.diagram-card svg,
+.svg-diagram-box svg,
+main svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-box svg,
+.diag-box svg,
+.diagram-card svg,
+.svg-diagram-box svg {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.diagram-caption,
+.diag-cap {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 8px 0 10px;
+  text-align: center;
+}
+
+.diagram-title {
+  display: inline-block;
+  margin: 0 0 10px;
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  background: #fff1f2;
+  color: #991b1b;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 @media (max-width: 767px) {
   html,
   body {
@@ -1136,14 +1202,26 @@ tspan.chapter-search-highlight.chapter-search-current {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 4px 8px !important;
-    padding: max(6px, env(safe-area-inset-top)) 10px 7px !important;
+    gap: 4px clamp(4px, 1.6vw, 8px) !important;
+    padding: calc(6px + env(safe-area-inset-top))
+      calc(10px + env(safe-area-inset-right)) 7px
+      calc(10px + env(safe-area-inset-left)) !important;
+  }
+
+  body.chapter-3 .topbar {
+    position: sticky !important;
+    top: 0;
+  }
+
+  body.chapter-3 .chapter-3-layout,
+  body.chapter-3 .container {
+    scroll-margin-top: 62px;
   }
 
   .topbar.topbar-navigation-layout {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 4px 6px !important;
+    gap: 4px clamp(4px, 1.6vw, 8px) !important;
     justify-content: initial;
   }
 
@@ -1211,10 +1289,6 @@ tspan.chapter-search-highlight.chapter-search-current {
     display: none;
   }
 
-  .chapter-selector-icon {
-    font-size: 15px;
-  }
-
   .topbar .controls .site-settings-trigger {
     min-height: 44px;
     padding: 8px;
@@ -1230,21 +1304,23 @@ tspan.chapter-search-highlight.chapter-search-current {
   }
 
   .topbar .bilingual-search-field .bilingual-search-input {
-    font-size: 11px;
+    font-size: 16px;
+  }
+
+  .chapter-filter,
+  .site-settings-dialog input,
+  .chapter-contents-sheet input {
+    font-size: 16px;
   }
 
   .topbar .bilingual-search-field svg {
     width: 18px;
     height: 18px;
+    flex-basis: 18px;
   }
 
-  .topbar .controls .site-settings-trigger {
-    font-size: 0;
-  }
-
-  .topbar .controls .site-settings-trigger::before {
-    content: "⚙";
-    font-size: 19px;
+  .site-settings-label {
+    display: none;
   }
 
   .topbar .controls {
@@ -1272,7 +1348,9 @@ tspan.chapter-search-highlight.chapter-search-current {
     bottom: 0;
     left: 0;
     display: block;
-    padding: 2px 4px calc(2px + env(safe-area-inset-bottom));
+    padding: 2px max(4px, env(safe-area-inset-right))
+      calc(2px + env(safe-area-inset-bottom))
+      max(4px, env(safe-area-inset-left));
     border-top: 1px solid #e2e8f0;
     background: rgba(255, 255, 255, 0.97);
     box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
@@ -1303,7 +1381,7 @@ tspan.chapter-search-highlight.chapter-search-current {
   .chapter-contents-navigation {
     position: fixed;
     z-index: 1250;
-    right: 12px;
+    left: calc(12px + env(safe-area-inset-left));
     bottom: calc(76px + env(safe-area-inset-bottom));
     display: block;
   }
@@ -1373,6 +1451,7 @@ tspan.chapter-search-highlight.chapter-search-current {
     font-size: 13px;
     line-height: 1.4;
     text-decoration: none;
+    scroll-margin-block: 10px;
   }
 
   .chapter-contents-link:hover,
@@ -1390,6 +1469,532 @@ tspan.chapter-search-highlight.chapter-search-current {
 
   .chapter-drawer {
     width: min(360px, calc(100vw - 22px));
+  }
+
+  .layout,
+  .shell,
+  .app-shell,
+  .chapter-3-layout,
+  main,
+  .content,
+  .content-area,
+  .main-content,
+  .content-flow,
+  .content-stream,
+  .book-stream,
+  .container {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main img,
+  main canvas,
+  main video,
+  main svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  main .diagram-box,
+  main .diag-box,
+  main .diagram-card,
+  main .svg-diagram-box,
+  main .ea-diagram,
+  main .matrix-box,
+  main .step-flow {
+    margin: 10px 0;
+    padding: 10px !important;
+  }
+
+  main .diagram-box,
+  main .diag-box,
+  main .diagram-card,
+  main .svg-diagram-box {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-color: #cbd5e1 transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main .diagram-box svg,
+  main .diag-box svg,
+  main .svg-diagram-box svg {
+    max-width: none;
+  }
+
+  main .diagram-box svg {
+    min-width: 500px;
+  }
+
+  main .diag-box svg {
+    min-width: 480px;
+  }
+
+  main .diagram-card svg,
+  main .svg-diagram-box svg {
+    min-width: 560px;
+  }
+
+  main .diagram-card svg[viewBox^="0 0 260"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main .ea-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  main .ea-grid > * {
+    min-width: 0;
+  }
+
+  main .matrix-2x2 {
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  main .matrix-cell {
+    min-width: 0;
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  body {
+    font-size: 14px !important;
+    line-height: 1.6;
+  }
+
+  main :where(p, li, .vi-text) {
+    font-size: 14px !important;
+    line-height: 1.6;
+  }
+
+  .layout,
+  .shell,
+  .app-shell,
+  .chapter-3-layout,
+  .container {
+    padding-right: clamp(10px, 3.5vw, 14px) !important;
+    padding-left: clamp(10px, 3.5vw, 14px) !important;
+  }
+
+  .layout,
+  .shell,
+  .app-shell,
+  .chapter-3-layout,
+  .book-grid,
+  .page-grid,
+  .spread-grid,
+  .layout-left-ref,
+  .layout-right-ref,
+  .textbook-block {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .layout > *,
+  .shell > *,
+  .app-shell > *,
+  .book-grid > *,
+  .page-grid > *,
+  .spread-grid > *,
+  .layout-left-ref > *,
+  .layout-right-ref > *,
+  .textbook-block > *,
+  main .main-col,
+  main .ref-col,
+  main .spread-main,
+  main .spread-side {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main :where(p, li, dd, dt, th, td, a, strong, span, h1, h2, h3, h4) {
+    overflow-wrap: anywhere;
+  }
+
+  main b,
+  main code,
+  main kbd,
+  main select,
+  main input,
+  main textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main b,
+  main code,
+  main kbd {
+    overflow-wrap: anywhere;
+  }
+
+  body.chapter-3 main ruby {
+    font-size: 0.9em;
+  }
+
+  body.chapter-3 .step-flow,
+  body.chapter-3 .step-item,
+  body.chapter-3 .step-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.chapter-3 .step-item {
+    overflow: visible;
+  }
+
+  body.chapter-3 .step-body {
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+  }
+
+  body.chapter-3 main table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  main .quiz-section {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin-right: 6px !important;
+    margin-left: 6px !important;
+    padding: 10px !important;
+  }
+
+  main .q-options {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main .q-opt {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  main .bit-row span {
+    min-width: 18px;
+    padding: 3px 4px;
+    font-size: 12px;
+  }
+
+  main :where(.tbl-wrap, .tb-wrap, .table-wrap) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  main .tbl-wrap table,
+  main .tb-wrap table,
+  main .table-wrap table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 11.5px !important;
+  }
+
+  main th,
+  main td {
+    min-width: 0;
+    padding: 5px 4px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+    line-height: 1.55;
+  }
+
+  main .tbl-wrap th,
+  main .tbl-wrap td,
+  main .tb-wrap th,
+  main .tb-wrap td,
+  main .table-wrap th,
+  main .table-wrap td {
+    padding: 4px 2px !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    white-space: normal !important;
+    line-height: 1.55 !important;
+  }
+
+  .content,
+  .content-area,
+  .main-content,
+  .content-flow,
+  .content-stream,
+  .book-stream {
+    gap: 16px;
+    padding: 12px 0 32px !important;
+  }
+
+  .cover,
+  .cover-card,
+  .chapter-cover,
+  .cover-sheet {
+    gap: 14px;
+    margin-bottom: 16px !important;
+    padding: 18px 14px !important;
+    border-radius: 12px;
+  }
+
+  .cover-box,
+  .cover-badge,
+  .cover-badge-box,
+  .chapter-badge-box {
+    margin-bottom: 12px !important;
+    padding: 8px 18px !important;
+    border-width: 2px;
+    border-radius: 10px;
+    font-size: clamp(21px, 7vw, 26px) !important;
+  }
+
+  .cover-box span,
+  .cover-badge span,
+  .cover-badge .num,
+  .cover-badge-box .num,
+  .chapter-badge-box .num {
+    font-size: clamp(28px, 9vw, 34px) !important;
+  }
+
+  .cover h1,
+  .cover-title,
+  .cover-title-jp,
+  .cover-h1,
+  .chapter-cover h2 {
+    margin: 8px 0;
+    font-size: clamp(22px, 6.5vw, 28px) !important;
+    line-height: 1.3;
+  }
+
+  .cover-title-vi {
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .cover-desc {
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .cover-toc,
+  .cover-toc-box,
+  .cover-toc-grid {
+    margin-top: 14px;
+    padding: 10px 12px !important;
+  }
+
+  .unit-num,
+  .section-num-box,
+  .part-num,
+  .sec-num-box,
+  .pill-num {
+    min-width: 0;
+    padding: 8px 12px !important;
+    font-size: clamp(18px, 6vw, 23px);
+  }
+
+  .unit-title,
+  .section-title-box {
+    min-width: 0;
+    padding: 9px 10px !important;
+  }
+
+  .unit-title h2,
+  .section-title-box h2,
+  .part-banner h2 {
+    font-size: clamp(17px, 5vw, 21px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .section-banner,
+  .sec-banner {
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px !important;
+    margin-top: 16px;
+    margin-bottom: 12px;
+  }
+
+  .section-banner .sec-num,
+  .section-banner .sec-num-box,
+  .section-banner .section-num-box,
+  .sec-banner .sec-code {
+    min-width: 0;
+    padding: 7px 10px !important;
+    border-radius: 8px;
+    font-size: clamp(17px, 5vw, 20px) !important;
+  }
+
+  .section-banner .sec-title,
+  .section-banner .sec-title-jp,
+  .section-banner .sec-title-vi,
+  .section-banner h2,
+  .sec-banner .sec-title-jp {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .section-banner .sec-title,
+  .section-banner .sec-title-jp,
+  .section-banner h2,
+  .sec-banner .sec-title-jp {
+    font-size: clamp(16px, 4.7vw, 19px) !important;
+  }
+
+  .section-banner .sec-title-vi {
+    font-size: 14px;
+  }
+
+  body.chapter-3 .section-banner .section-title-box {
+    padding: 6px 8px !important;
+  }
+
+  body.chapter-3 .section-banner .section-title-box h2 {
+    font-size: clamp(15px, 4.4vw, 17px) !important;
+    line-height: 1.3;
+  }
+
+  body.chapter-3 .section-banner .section-title-box .vi-text {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .sec-banner .sec-title-wrap {
+    min-width: 0;
+    padding: 4px 8px;
+  }
+
+  .spread,
+  .section-card,
+  .book-page,
+  .page-sheet,
+  .book-spread,
+  .textbook-block {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  .page-sheet,
+  .textbook-block,
+  .page-grid,
+  .spread-grid,
+  .spread {
+    padding: 12px !important;
+  }
+
+  .main-col,
+  .ref-col,
+  .spread-main,
+  .spread-side {
+    padding: 14px !important;
+  }
+
+  .spread-head,
+  .spread-header,
+  .page-header-bar {
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 12px !important;
+  }
+
+  .page-header-bar > :first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .page-section-pill {
+    min-width: 0;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .page-section-pill .pill-num {
+    flex: 0 0 auto;
+    padding: 4px 8px !important;
+    font-size: 15px !important;
+  }
+
+  .page-section-pill strong {
+    font-size: clamp(16px, 4.7vw, 18px) !important;
+    line-height: 1.35;
+  }
+
+  .spread-header .sec-tag {
+    min-width: 0;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .spread-header .sec-num-badge {
+    padding: 3px 8px;
+    font-size: 14px;
+  }
+
+  .spread-header .page-marker {
+    margin-left: auto;
+  }
+
+  .part-banner {
+    gap: 10px;
+    margin: 18px 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .sec-h {
+    gap: 8px;
+    margin: 14px 0 10px;
+    padding-bottom: 4px;
+  }
+
+  .sec-h .sec-tag {
+    flex: 0 0 auto;
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+
+  .sec-h h3 {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .sec-h h3 small {
+    font-size: 13px;
+  }
+
+  .sec-h,
+  .sec-h2,
+  .sec-head,
+  .subsec-h,
+  .subsec-header {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
   }
 }
 
@@ -1463,7 +2068,7 @@ tspan.chapter-search-highlight.chapter-search-current {
   .chapter-contents-navigation {
     position: fixed;
     z-index: 1250;
-    right: 16px;
+    left: calc(16px + env(safe-area-inset-left));
     bottom: calc(76px + env(safe-area-inset-bottom));
     display: block;
   }
@@ -1530,7 +2135,7 @@ tspan.chapter-search-highlight.chapter-search-current {
   }
 
   .chapter-contents-navigation {
-    right: 8px;
+    left: calc(8px + env(safe-area-inset-left));
   }
 
   .chapter-contents-trigger {

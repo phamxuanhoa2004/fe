@@ -57,21 +57,8 @@ export function getChapterContents(doc = document) {
   return [];
 }
 
-export function getPracticeHref(doc = document) {
-  const contents = getChapterContents(doc);
-  const practice = contents.find(({ id, label }) =>
-    /quiz|bài tập|exercise|章末問題/i.test(`${id} ${label}`),
-  );
-
-  const practiceTarget =
-    practice?.target ||
-    (doc.querySelector("main") || doc.body).querySelector(
-      '[id^="quiz" i], [id*="exercise" i], [id*="practice" i]',
-    );
-
-  return practiceTarget
-    ? `#${encodeURIComponent(practiceTarget.id)}`
-    : null;
+export function getPracticeHref() {
+  return "/pages/luyen_de_fe.html";
 }
 
 export function getLearningResumeHref(doc = document) {

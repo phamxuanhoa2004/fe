@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Đề FE chính thức do IPA công bố và ngân hàng câu hỏi luyện tập song ngữ Nhật–Việt tự biên soạn, liên kết với các chương học."
+    />
+    <title>Luyện đề FE | Song ngữ Nhật - Việt</title>
+    <link rel="stylesheet" href="/src/styles/chapter-navigation.css" />
+    <link rel="stylesheet" href="/src/styles/fe-practice.css" />
+    <script type="module" src="/src/components/global-navigation.js"></script>
+    <script type="module" src="/src/fe-practice.js"></script>
+  </head>
+  <body>
+    <header class="topbar topbar-navigation-layout">
+      <a class="brand fe-brand" href="/pages/chuong_1.html">
+        <span class="brand-badge">FE</span>
+        <span
+          class="brand-title"
+          data-vi="Luyện đề thi FE"
+          data-ja="FE試験対策"
+          >Luyện đề thi FE / FE試験対策</span
+        >
+      </a>
+      <global-navigation class="global-navigation"></global-navigation>
+    </header>
+
+    <main class="fe-practice-page">
+      <section class="fe-hero" aria-labelledby="page-title">
+        <p class="fe-eyebrow">基本情報技術者試験 · FE</p>
+        <h1
+          id="page-title"
+          data-vi="Luyện đề FE"
+          data-ja="FE 試験対策"
+        >Luyện đề FE / FE 試験対策</h1>
+        <p
+          data-vi="Tra cứu đề và đáp án do IPA công bố, sau đó luyện bằng câu hỏi song ngữ tự biên soạn có liên kết trực tiếp đến phần kiến thức trong 9 chương."
+          data-ja="IPA公開問題を確認し、9章の学習内容に直接リンクした独自の練習問題に取り組めます。"
+        >
+          Tra cứu đề và đáp án do IPA công bố, sau đó luyện bằng câu hỏi song ngữ
+          tự biên soạn có liên kết trực tiếp đến phần kiến thức trong 9 chương.
+        </p>
+        <div class="fe-hero-actions">
+          <a
+            class="hero-link"
+            href="#practice-bank"
+            data-vi="Bắt đầu luyện tập"
+            data-ja="練習を始める"
+          >Bắt đầu luyện tập / 練習を始める</a>
+          <button
+            class="language-toggle"
+            id="language-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Chuyển sang chế độ chỉ tiếng Nhật"
+          >Chỉ tiếng Nhật / 日本語のみ</button>
+        </div>
+      </section>
+
+      <section class="fe-section" id="official-exams" aria-labelledby="official-title">
+        <div class="section-heading">
+          <div>
+            <p class="fe-eyebrow">IPA · 公式公開問題</p>
+            <h2
+              id="official-title"
+              data-vi="Đề thi chính thức theo năm"
+              data-ja="年度別の公式公開問題"
+            >Đề thi chính thức theo năm / 年度別の公式公開問題</h2>
+          </div>
+          <a
+            class="source-link"
+            href="https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-vi="Kho đề chính thức IPA"
+            data-ja="IPA公式問題一覧"
+          >Kho đề chính thức IPA ↗</a>
+        </div>
+        <p
+          class="official-note"
+          data-vi="Đề công khai từ 2023 trở đi chỉ là một phần câu hỏi thực tế và đáp án mẫu, không phải toàn bộ đề. IPA ghi rõ đề FE giai đoạn 2020–2022 không được công khai."
+          data-ja="2023年度以降に公開されているのは実際の問題と解答例の一部で、全問題ではありません。IPAによると、2020～2022年度のFE問題は公開されていません。"
+        >
+          Đề công khai từ 2023 trở đi chỉ là một phần câu hỏi thực tế và đáp án
+          mẫu, không phải toàn bộ đề. IPA ghi rõ đề FE giai đoạn 2020–2022 không
+          được công khai. / 2023年度以降の公開問題は一部であり、全問題ではありません。
+        </p>
+        <div class="official-year-grid" id="official-year-list"></div>
+        <p class="source-caption">
+          <span
+            data-vi="Nguồn chính thức: IPA ·"
+            data-ja="公式情報：IPA ·"
+          >Nguồn chính thức: IPA ·</span>
+          <a
+            href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-vi="Đề công khai SG・FE"
+            data-ja="SG・FE 公開問題"
+          >Đề công khai SG・FE / SG・FE 公開問題</a>
+          <span data-vi="và" data-ja="・">và / ・</span>
+          <a
+            href="https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-vi="Kho đề thi"
+            data-ja="過去問題"
+          >Kho đề thi / 過去問題</a>.
+        </p>
+      </section>
+
+      <section class="fe-section practice-section" id="practice-bank" aria-labelledby="practice-title">
+        <div class="section-heading">
+          <div>
+            <p
+              class="fe-eyebrow"
+              data-vi="Câu hỏi tự biên soạn"
+              data-ja="独自作成問題"
+            >Câu hỏi tự biên soạn / 独自作成問題</p>
+            <h2
+              id="practice-title"
+              data-vi="Luyện tập theo chương"
+              data-ja="章別練習問題"
+            >Luyện tập theo chương / 章別練習問題</h2>
+          </div>
+          <p class="practice-progress" id="practice-progress" aria-live="polite"></p>
+        </div>
+        <p
+          class="practice-note"
+          data-vi="Các câu dưới đây được biên soạn mới theo kiến thức FE, không phải câu hỏi trích từ đề thi chính thức. Mỗi câu có giải thích và liên kết đến mục học tương ứng."
+          data-ja="以下はFEの学習内容に基づく独自作成問題で、公式試験問題からの転載ではありません。各問題には解説と該当箇所へのリンクがあります。"
+        >
+          Các câu dưới đây được biên soạn mới theo kiến thức FE, không phải câu
+          hỏi trích từ đề thi chính thức. Mỗi câu có giải thích và liên kết đến
+          mục học tương ứng. / 以下は独自作成問題です。各問題の解説から該当する章へ移動できます。
+        </p>
+
+        <div class="practice-toolbar">
+          <label>
+            <span data-vi="Chương" data-ja="章">Chương / 章</span>
+            <select id="filter-chapter">
+              <option value="all" data-vi="Tất cả chương" data-ja="全章">Tất cả chương / すべて</option>
+              <option value="1" data-vi="Chương 1" data-ja="第1章">Chương 1 / 第1章</option>
+              <option value="2" data-vi="Chương 2" data-ja="第2章">Chương 2 / 第2章</option>
+              <option value="3" data-vi="Chương 3" data-ja="第3章">Chương 3 / 第3章</option>
+              <option value="4" data-vi="Chương 4" data-ja="第4章">Chương 4 / 第4章</option>
+              <option value="5" data-vi="Chương 5" data-ja="第5章">Chương 5 / 第5章</option>
+              <option value="6" data-vi="Chương 6" data-ja="第6章">Chương 6 / 第6章</option>
+              <option value="7" data-vi="Chương 7" data-ja="第7章">Chương 7 / 第7章</option>
+              <option value="8" data-vi="Chương 8" data-ja="第8章">Chương 8 / 第8章</option>
+              <option value="9" data-vi="Chương 9" data-ja="第9章">Chương 9 / 第9章</option>
+            </select>
+          </label>
+          <label>
+            <span data-vi="Môn thi" data-ja="科目">Môn thi / 科目</span>
+            <select id="filter-subject">
+              <option value="all" data-vi="Tất cả" data-ja="すべて">Tất cả / すべて</option>
+              <option value="科目A" data-vi="科目A" data-ja="科目A">科目A</option>
+              <option value="科目B" data-vi="科目B" data-ja="科目B">科目B</option>
+            </select>
+          </label>
+          <label class="search-filter">
+            <span data-vi="Tìm nội dung" data-ja="キーワード">Tìm nội dung / キーワード</span>
+            <input
+              id="filter-search"
+              type="search"
+              autocomplete="off"
+              placeholder="VD: CPU, SLA, SWOT... / 例：CPU、SLA、SWOT..."
+              data-placeholder-vi="VD: CPU, SLA, SWOT..."
+              data-placeholder-ja="例：CPU、SLA、SWOT..."
+            />
+          </label>
+        </div>
+
+        <div class="practice-actions">
+          <button
+            class="primary-action"
+            id="start-exam"
+            type="button"
+            data-vi="Tạo đề ngẫu nhiên · 10 câu"
+            data-ja="ランダム問題 · 10問"
+          >Tạo đề ngẫu nhiên · 10 câu / ランダム問題</button>
+          <button
+            id="show-all-questions"
+            type="button"
+            hidden
+            data-vi="Xem toàn bộ câu hỏi"
+            data-ja="すべての問題を見る"
+          >Xem toàn bộ câu hỏi / すべての問題</button>
+          <button
+            id="reset-answers"
+            type="button"
+            data-vi="Làm lại"
+            data-ja="リセット"
+          >Làm lại / リセット</button>
+          <span id="question-summary" class="question-summary"></span>
+        </div>
+        <div class="question-list" id="question-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <global-bottom-navigation class="global-bottom-navigation"></global-bottom-navigation>
+  </body>
+</html>

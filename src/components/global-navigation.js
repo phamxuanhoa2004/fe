@@ -16,14 +16,17 @@ function createPrimaryNavigation({ bottom = false } = {}) {
   );
 
   const practiceHref = getPracticeHref();
-  const isPracticeActive = () =>
-    /quiz|exercise/i.test(location.hash) ||
-    (practiceHref && location.hash === practiceHref);
+  const practicePath = practiceHref
+    ? new URL(practiceHref, location.href).pathname
+    : "";
+  const isPracticeActive = () => location.pathname === practicePath;
   const practiceActive = isPracticeActive();
   const firstLearningTarget = document.querySelector("main [id]");
   const learningHref =
     getLearningResumeHref() ||
-    (firstLearningTarget
+    (practiceActive
+      ? "/pages/chuong_1.html"
+      : firstLearningTarget
       ? `#${encodeURIComponent(firstLearningTarget.id)}`
       : location.pathname);
   const items = [
@@ -35,7 +38,7 @@ function createPrimaryNavigation({ bottom = false } = {}) {
     },
     {
       destination: "practice",
-      label: "Luyện tập",
+      label: "Luyện đề FE",
       href: practiceHref,
       active: practiceActive,
     },

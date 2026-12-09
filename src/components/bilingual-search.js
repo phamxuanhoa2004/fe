@@ -213,7 +213,7 @@ class BilingualSearch extends HTMLElement {
     const field = document.createElement("label");
     field.className = "bilingual-search-field";
     field.innerHTML =
-      '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
+      '<svg class="navigation-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
 
     const input = document.createElement("input");
     input.className = "bilingual-search-input";

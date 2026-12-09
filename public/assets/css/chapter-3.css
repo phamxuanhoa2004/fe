@@ -663,7 +663,4 @@
         .module-panel {
           scroll-margin-top: 16px;
         }
-        .chapter-3 .topbar {
-          position: static !important;
-        }
       }
